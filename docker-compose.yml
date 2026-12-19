@@ -1,14 +1,15 @@
-version: '3.8'
-
 services:
   db:
     image: postgres:15
+    restart: always
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: secret
       POSTGRES_DB: pingdb
     ports:
       - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
     networks:
       - my_net
 
@@ -22,8 +23,6 @@ services:
       - DB_NAME=pingdb
       - DB_USER=admin
       - DB_PASSWORD=secret
-    volumes:
-      - pgdata:/var/lib/postgresql/data
     networks:
       - my_net
     depends_on:
@@ -31,3 +30,6 @@ services:
 
 networks:
   my_net:
+
+volumes:
+  pgdata:
