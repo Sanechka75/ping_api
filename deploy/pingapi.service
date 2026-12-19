@@ -1,0 +1,17 @@
+[Unit]
+Description=Ping API Service
+After=network.target
+
+[Service]
+User=sashka
+WorkingDirectory=/home/sashka/MyFiles/GitProjects/ping_api
+Environment=DB_HOST=localhost
+Environment=DB_PORT=5433
+Environment=DB_NAME=pingdb
+Environment=DB_USER=admin
+Environment=DB_PASSWORD=secret
+ExecStart=/home/sashka/MyFiles/GitProjects/ping_api/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
